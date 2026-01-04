@@ -109,6 +109,10 @@ describe("Skill Core System", () => {
       const executor = new SkillExecutor(testSkill);
 
       const result1 = await executor.executeClosedLoop(testIntent, testContext);
+      
+      // Add small delay to ensure timestamp difference
+      await new Promise(resolve => setTimeout(resolve, 10));
+      
       const result2 = await executor.executeClosedLoop(testIntent, testContext);
 
       expect(result2.updatedBeliefs.parameters.totalExecutions).toBe(2);
